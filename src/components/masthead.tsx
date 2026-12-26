@@ -2,6 +2,7 @@ import Link from "next/link";
 import { signOut } from "@/lib/auth-actions";
 import { getViewer } from "@/lib/viewer";
 import { getCart } from "@/server/cart";
+import { SearchBox } from "./search-box";
 
 function Logo() {
   return (
@@ -24,10 +25,7 @@ export async function Masthead() {
     <header className="border-b-2 border-ink">
       <div className="page flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
         <Logo />
-        <form action="/" role="search" className="order-last flex w-full md:order-none md:w-auto md:max-w-md md:flex-1">
-          <input name="search" type="search" aria-label="Search parts" placeholder="Name, part number or spec" className="input border-r-0" />
-          <button className="btn">Search</button>
-        </form>
+        <SearchBox />
         <nav aria-label="Account" className="ml-auto flex items-center gap-4 font-semibold sm:gap-5">
           {viewer?.role === "admin" && <Link className="hover:underline" href="/admin">Store desk</Link>}
           {viewer && <Link className="hover:underline" href="/orders">Orders</Link>}

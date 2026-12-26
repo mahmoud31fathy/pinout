@@ -17,6 +17,7 @@ export async function listCategories() {
 
 export async function listProducts(filter: { search?: string; category?: string; inStock?: boolean } = {}) {
   // Every word has to appear somewhere, so "oled 0.96" finds "OLED display, 0.96 inch".
+  // Parts with the word in their name come before parts that only mention it in a spec.
   const words = (filter.search ?? "").split(/\s+/).filter(Boolean).slice(0, 6);
   return sql<Product[]>`
     select ${productColumns}
@@ -27,7 +28,7 @@ export async function listProducts(filter: { search?: string; category?: string;
       ${words.length
         ? words.map((word) => sql`and position(lower(${word}) in lower(p.sku || ' ' || p.name || ' ' || c.name || ' ' || p.specs::text)) > 0`)
         : sql``}
-    order by c.position, p.name`;
+    ${words.length ? sql`order by position(lower(${words[0]!}) in lower(p.name)) = 0, c.position, p.name` : sql`order by c.position, p.name`}`;
 }
 
 export async function getProduct(id: string) {

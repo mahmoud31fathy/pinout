@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CartControl } from "@/components/cart-control";
 import { PartDrawing } from "@/components/part-drawing";
+import { PartGallery } from "@/components/part-gallery";
 import { StockTape } from "@/components/stock-tape";
 import { egp } from "@/lib/money";
+import { photosOf } from "@/lib/photos";
 import { getViewer } from "@/lib/viewer";
 import { getCart } from "@/server/cart";
 import { findProductBySku, listProducts } from "@/server/products";
@@ -27,10 +29,8 @@ export default async function PartPage({ params }: Props) {
   return (
     <div className="page py-8">
       <Link className="link" href={`/#${product.categorySlug}`}>Back to {product.categoryName.toLowerCase()}</Link>
-      <div className="mt-5 grid gap-x-14 gap-y-8 lg:grid-cols-[1.15fr_1fr]">
-        <div className="grid place-items-center bg-bag p-8 sm:p-14 lg:row-span-2">
-          <PartDrawing name={product.drawing} className="w-full max-w-lg" />
-        </div>
+      <div className="mt-5 grid gap-x-14 gap-y-8 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr]">
+        <div className="lg:row-span-2"><PartGallery drawing={product.drawing} name={product.name} photos={photosOf(product.sku)} /></div>
         <div>
           <h1 className="wide text-3xl sm:text-4xl">{product.name}</h1>
           <p className="narrow mt-2 text-lg text-soft">{product.sku}</p>
