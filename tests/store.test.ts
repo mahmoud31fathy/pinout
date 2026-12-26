@@ -137,6 +137,13 @@ describe("catalog and stock", () => {
     expect((await products.listProducts({ category: "sensors", inStock: true })).every((p) => p.categorySlug === "sensors" && p.stockQty > 0)).toBe(true);
   });
 
+  it("puts parts named like the search before parts that only mention it", async () => {
+    const found = await products.listProducts({ search: "relay" });
+    const named = found.map((p) => /relay/i.test(p.name));
+    expect(named).toContain(true);
+    expect(named.lastIndexOf(true)).toBeLessThan(named.includes(false) ? named.indexOf(false) : named.length);
+  });
+
   it("hides a deleted part but keeps it on old orders", async () => {
     const item = await part(3);
     await cart.setCartQuantity(customer.id, item.id, 1);

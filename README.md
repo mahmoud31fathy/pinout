@@ -64,6 +64,8 @@ auth.users 1─1 profiles 1─* cart_items *─1 products *─1 categories
 
 **The public Supabase key can't read any table.** Row-level security is on, with no policies, and the `anon` and `authenticated` roles have no access. The app reaches the data only through its own API, which checks permissions on every request.
 
+**Search answers while you type.** The box waits for a short pause before asking the API, and ignores answers that arrive late, so an old result never replaces a newer one. It works with the arrow keys, Enter and Escape, and it's still a normal form without JavaScript.
+
 **Stock shows as a strip of component tape.** A full strip is four times the reorder level, so it shows how comfortable the stock is at a glance. The exact number is always written beside it.
 
 ## API
@@ -111,11 +113,15 @@ Use `NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321`, any value for the key, an
 
 ## Tests
 
-`npm test` runs 23 tests against a real PostgreSQL database, covering orders placed at the same time, cancellations, permissions, stock and validation. It needs PostgreSQL on port 54322, as above.
+`npm test` runs 24 tests against a real PostgreSQL database, covering orders placed at the same time, cancellations, permissions, stock and validation. It needs PostgreSQL on port 54322, as above.
 
 ## Limits, and what I would do next
 
 - Payment is cash on delivery. A card provider would add a "paid" step before "confirmed".
 - The catalog loads in one page, which suits a few hundred parts. Beyond that it needs pagination.
 - Repeated sign-in attempts are limited by Supabase, but the store API has no rate limit of its own.
-- Parts use drawings instead of photos. Uploads would go to Supabase Storage.
+- Photos are matched to part numbers in `src/lib/photos.ts`. Uploading them from the store desk would use Supabase Storage.
+
+## Photo credits
+
+Part photos come from Wikimedia Commons. Each one shows its author and license under the picture, and the full list is in `src/lib/photos.ts`. The drawings were made for this project.
