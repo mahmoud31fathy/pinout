@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Two inks on white stock, like a printed parts catalog, plus the pale pink of an anti-static bag. */
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-paper: #ffffff;
+  --color-ink: #16265f;
+  --color-soft: #4f5b8c;
+  --color-rule: #cbd1e4;
+  --color-wash: #f3f5fb;
+  --color-bag: #fbdfe5;
+  --color-signal: #c91545;
+  --color-signal-dark: #a30f36;
+}
+
+@layer base {
+  html { color: var(--color-ink); background: var(--color-paper); font-size: 16px; scroll-padding-top: 1.5rem; }
+  body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-signal); outline-offset: 2px; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  /* One typeface. Width does the work: wide for titles, narrow for data. */
+  .wide { font-stretch: 122%; font-weight: 750; letter-spacing: -0.02em; line-height: 1.04; }
+  .narrow { font-stretch: 80%; }
+
+  .page { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.1rem;
+    font-weight: 650; background: var(--color-ink); color: white; border: 2px solid var(--color-ink); white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: #0d1a49; }
+  .btn:disabled { background: var(--color-wash); border-color: var(--color-rule); color: var(--color-soft); }
+  .btn-signal { background: var(--color-signal); border-color: var(--color-signal); }
+  .btn-signal:hover:not(:disabled) { background: var(--color-signal-dark); border-color: var(--color-signal-dark); }
+  .btn-plain { background: transparent; color: var(--color-ink); }
+  .btn-plain:hover:not(:disabled) { background: var(--color-wash); }
+  .btn-small { min-height: 2.25rem; padding: 0 0.75rem; font-size: 0.9375rem; }
+
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  .field { display: grid; gap: 0.35rem; align-content: start; }
+  .field > span:first-child { font-weight: 600; }
+  .input {
+    width: 100%; min-height: 2.75rem; padding: 0.5rem 0.75rem; background: white; border: 1.5px solid var(--color-soft); color: var(--color-ink);
+  }
+  .input[aria-invalid="true"] { border-color: var(--color-signal); border-width: 2px; }
+  .input::placeholder { color: var(--color-soft); opacity: 1; }
+  .error { color: var(--color-signal); font-size: 0.9375rem; font-weight: 550; }
+
+  .sheet { width: 100%; border-collapse: collapse; }
+  .sheet th { text-align: left; font-weight: 600; color: var(--color-soft); padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 2px solid var(--color-ink); font-stretch: 85%; }
+  .sheet td { padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--color-rule); vertical-align: middle; }
+  .sheet .num { text-align: right; }
+  .sheet th:last-child, .sheet td:last-child { padding-right: 0; }
+
+  /* Chart text keeps a readable size when the chart shrinks on a phone. */
+  .tick { font-size: 13px; fill: var(--color-soft); }
+  @media (max-width: 40rem) { .tick { font-size: 23px; } }
+
+  /* The circuit on the home page. */
+  .node { outline: none; }
+  .node .plate { fill: white; stroke: var(--color-ink); stroke-width: 1.5; }
+  .node:hover .plate, .node:focus-visible .plate { stroke: var(--color-signal); stroke-width: 4; }
+  .node:hover .label, .node:focus-visible .label { fill: var(--color-signal); }
+  .trace { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linejoin: round; }
+  .circuit:has([data-node="power"]:is(:hover, :focus-visible)) [data-trace="power"],
+  .circuit:has([data-node="passives"]:is(:hover, :focus-visible)) [data-trace="passives"],
+  .circuit:has([data-node="sensors"]:is(:hover, :focus-visible)) [data-trace="sensors"],
+  .circuit:has([data-node="wireless"]:is(:hover, :focus-visible)) [data-trace="wireless"],
+  .circuit:has([data-node="displays"]:is(:hover, :focus-visible)) [data-trace="displays"],
+  .circuit:has([data-node="outputs"]:is(:hover, :focus-visible)) [data-trace="outputs"],
+  .circuit:has([data-node="boards"]:is(:hover, :focus-visible)) [data-trace] { stroke: var(--color-signal); stroke-width: 5; }
+}
